@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#aaa397"><title>Sound instrument</title><link rel="stylesheet" href="style.css?v=orbit-3"><script src="app.js?v=orbit-1" defer></script></head>
+<body><main class="instrument">
+<svg class="type-filters" aria-hidden="true"><defs>
+<filter id="printed-ink" x="-6%" y="-12%" width="116%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".57 .8" numOctaves="3" seed="14" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.15 1.15 1.15 0 -.72" result="ink-mask"/><feComposite in="SourceGraphic" in2="ink-mask" operator="in" result="printed"/><feDisplacementMap in="printed" in2="grain" scale=".7" xChannelSelector="R" yChannelSelector="G" result="rough"/><feGaussianBlur in="rough" stdDeviation=".4" result="bleed"/><feComponentTransfer in="bleed" result="faded"><feFuncA type="linear" slope=".30"/></feComponentTransfer><feOffset in="faded" dx="1.15" dy=".6" result="echo"/><feMerge><feMergeNode in="echo"/><feMergeNode in="rough"/></feMerge></filter>
+<filter id="worn-rule" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency=".045 .85" numOctaves="2" seed="8" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+<section class="stage" aria-label="Sound diaphragm"><div class="orbital-frame" aria-hidden="true"><svg class="orbital-map" viewBox="0 0 1000 1000" focusable="false">
+<g class="orbit-lines" fill="none">
+<circle cx="500" cy="500" r="470"/>
+<ellipse cx="500" cy="500" rx="474" ry="300" transform="rotate(-48 500 500)"/>
+<ellipse cx="500" cy="500" rx="474" ry="300" transform="rotate(48 500 500)"/>
+<ellipse cx="500" cy="500" rx="418" ry="470" transform="rotate(-14 500 500)"/>
+</g>
+<g class="orbit-echo" fill="none"><circle cx="501.3" cy="499.4" r="469.6"/></g>
+<g class="orbit-guides" fill="none"><path d="M 500 500 L 195.62 137.21 M 500 500 L 524.72 122.94 M 500 500 L 799.13 189.90 M 500 500 L 918.85 476.18 M 500 500 L 734.47 687.64 M 500 500 L 479.44 875.44 M 500 500 L 248.40 666.95 M 500 500 L 78.91 485.85"/><path d="M 500 30 V 970 M 30 500 H 970"/></g>
+<g class="orbit-guides" fill="none"><path d="M 734.47 687.64 l -16 62"/></g><g class="orbit-ticks" fill="none"><path d="M 500 21 V 40 M 490 30 H 510 M 500 960 V 979 M 490 970 H 510 M 21 500 H 40 M 30 490 V 510 M 960 500 H 979 M 970 490 V 510"/></g>
+<g class="orbit-nodes"><circle cx="195.62" cy="137.21" r="4.7"/><circle cx="524.72" cy="122.94" r="4.7"/><path d="M -6 -4 L 7 0 L -6 4 Z" transform="translate(799.13 189.90) rotate(-46.03)"/><path d="M -6 -4 L 7 0 L -6 4 Z" transform="translate(918.85 476.18) rotate(-3.25)"/><circle cx="734.47" cy="687.64" r="4.7"/><circle cx="479.44" cy="875.44" r="4.7"/><path d="M -6 -4 L 7 0 L -6 4 Z" transform="translate(248.40 666.95) rotate(146.43)"/><circle cx="78.91" cy="485.85" r="4.7"/></g>
+</svg></div><canvas id="visual" aria-label="A small dark seed in dense particle mist, gradually opening into a three-dimensional cloud driven by the beat"></canvas><div hidden><span id="live-state"></span><span id="scene-label"></span><span id="time"></span></div><div class="composition"><div id="composition-progress"></div></div></section>
+<div class="orbit-controls"><aside class="left-controls" aria-label="Transport and effects">
+<nav class="transport" aria-label="Transport"><button id="play" class="play-button" aria-label="Play"><span id="play-icon" hidden></span><span id="play-text" class="overprint">play</span></button><button id="stop" aria-label="Stop and reset"><span class="overprint">stop</span></button><button id="random" style="--node-x:19.562%;--node-y:13.721%" title="Generate a new melody and rhythm"><span class="overprint">reseed</span><span class="reseed-switch" aria-hidden="true"></span></button></nav>
+<section class="global-controls" aria-label="Global controls">
+<label class="param-control control-tempo" style="--node-x:52.472%;--node-y:12.294%"><span class="overprint">tempo</span><input id=tempo  type="range" min="55" max="160" value="112" aria-label="Tempo"><output hidden>112</output></label>
+<label class="param-control control-master" style="--node-x:24.840%;--node-y:66.695%"><span class="overprint">master</span><input id=master  type="range" min="0" max="100" value="65" aria-label="Master"><output hidden>65</output></label>
+<label class="delay-toggle" style="--node-x:7.891%;--node-y:48.585%"><input id="delay-enabled" type="checkbox" checked><span class="overprint">delay</span></label><label class="param-control control-echo" style="--node-x:47.944%;--node-y:87.544%"><span class="overprint">echo mix</span><input id=delay  type="range" min="0" max="70" value="30" aria-label="Echo mix"><output hidden>30</output></label>
+<output id="delay-value" hidden></output></section></aside>
+<aside class="voices" id="voice-settings" aria-label="Three voices">
+<article class="voice" style="--node-x:79.913%;--node-y:18.990%" data-voice="0" aria-label="Pulse"><div class="voice-heading"><h2 class="overprint">voice 1</h2><label class="voice-toggle" title="Pulse on / off"><input class="voice-enabled" data-index="0" type="checkbox" aria-label="Enable Pulse" checked></label></div><div class="voice-sliders">
+<label class="param-control"><span class="overprint">level</span><input  data-volume="0" type="range" min="0" max="100" value="75" aria-label="Level"><output hidden>75</output></label>
+<label class="param-control"><span class="overprint">density</span><input id=density  type="range" min="0" max="100" value="55" aria-label="Density"><output hidden>55</output></label>
+</div></article>
+<article class="voice" style="--node-x:91.885%;--node-y:47.618%" data-voice="1" aria-label="Body"><div class="voice-heading"><h2 class="overprint">voice 2</h2><label class="voice-toggle" title="Body on / off"><input class="voice-enabled" data-index="1" type="checkbox" aria-label="Enable Body" checked></label></div><div class="voice-sliders">
+<label class="param-control"><span class="overprint">level</span><input  data-volume="1" type="range" min="0" max="100" value="65" aria-label="Level"><output hidden>65</output></label>
+<label class="param-control"><span class="overprint">warmth</span><input id=warmth  type="range" min="0" max="100" value="45" aria-label="Warmth"><output hidden>45</output></label>
+</div></article>
+<article class="voice" style="--node-x:73.447%;--node-y:68.764%" data-voice="2" aria-label="Ether"><div class="voice-heading"><h2 class="overprint">voice 3</h2><label class="voice-toggle" title="Ether on / off"><input class="voice-enabled" data-index="2" type="checkbox" aria-label="Enable Ether" checked></label></div><div class="voice-sliders">
+<label class="param-control"><span class="overprint">level</span><input  data-volume="2" type="range" min="0" max="100" value="55" aria-label="Level"><output hidden>55</output></label>
+<label class="param-control"><span class="overprint">scatter</span><input id=scatter  type="range" min="0" max="100" value="40" aria-label="Scatter"><output hidden>40</output></label>
+</div></article>
+</aside></div><div id="notice" role="status" aria-live="polite"></div></main></body></html>
